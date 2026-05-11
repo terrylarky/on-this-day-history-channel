@@ -1,0 +1,16 @@
+{
+  "name": "on-this-day-history-channel",
+  "version": "1.0.0",
+  "description": "Automated pipeline for daily On This Day history YouTube Shorts",
+  "scripts": {
+    "pipeline": "node scripts/pipeline.js",
+    "fetch": "node scripts/fetch-events.js",
+    "write-script": "node scripts/write-script.js",
+    "studio": "npm run studio --prefix remotion-project",
+    "render": "npm run render --prefix remotion-project"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "dotenv": "^16.4.5"
+  }
+}

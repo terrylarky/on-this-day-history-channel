@@ -1,0 +1,6 @@
+.env
+node_modules/
+remotion-project/node_modules/
+outputs/videos/
+outputs/events/
+outputs/scripts/
