@@ -1,0 +1,202 @@
+Yes — here’s a clean **instruction document** you can save and follow step by step. [cloudrun.remotion](https://cloudrun.remotion.dev/docs)
+
+# On This Day History Channel Setup Instructions
+
+## Goal
+
+Build a repeatable Windows workflow for creating daily “On This Day” history YouTube videos with Claude Code and Remotion. [remotion](https://www.remotion.dev)
+The first version should make Shorts, because they are the fastest way to test the format. [louisedesadeleer.substack](https://louisedesadeleer.substack.com/p/how-i-make-custom-motion-graphics)
+
+## What you need
+
+- Windows 10 or 11.
+- Node.js installed.
+- Git installed.
+- Claude Code installed.
+- A project folder for your channel.
+- Remotion for the video template. [interworks](https://interworks.com/blog/2026/01/27/how-to-install-claude-code-on-windows-11/)
+
+## Step 1: Install tools
+
+1. Install Node.js from [nodejs.org](https://nodejs.org). [youtube](https://www.youtube.com/watch?v=G28Fo0PUl9I)
+2. Install Git for Windows. [interworks](https://interworks.com/blog/2026/01/27/how-to-install-claude-code-on-windows-11/)
+3. Install Claude Code using the Windows PowerShell command shown in the Claude docs. [code.claude](https://code.claude.com/docs/en/quickstart)
+4. Restart your computer after installing the main tools if needed. [youtube](https://www.youtube.com/watch?v=6yndvwhxygE)
+
+## Step 2: Create the folder
+
+1. Make a folder called `OnThisDayChannel`. [louisedesadeleer.substack](https://louisedesadeleer.substack.com/p/how-i-make-custom-motion-graphics)
+2. Inside it, create these files:
+- `CLAUDE.md`
+- `video-format.md`
+- `workflow.md`
+- `.env.example`
+- `.gitignore` [humanlayer](https://www.humanlayer.dev/blog/writing-a-good-claude-md)
+
+3. Create these folders:
+- `scripts/`
+- `assets/`
+- `outputs/`
+- `remotion-project/` [remotion](https://www.remotion.dev)
+
+## Step 3: Add instructions
+
+Paste this into `CLAUDE.md`:
+
+```md
+# On This Day History Channel
+
+## Goal
+Create a repeatable workflow for producing daily "On This Day" history YouTube videos on Windows.
+
+## Output
+- Historical event research.
+- Short voiceover script.
+- YouTube title, description, tags, and thumbnail text.
+- Video-ready assets or Remotion code.
+
+## Style
+- Factual, dramatic, concise.
+- UK English.
+- Strong hook in the first 3 seconds.
+- Prioritise clarity and watchability.
+
+## Defaults
+- Primary format: YouTube Shorts.
+- Length: 45 to 60 seconds.
+- Structure: hook, 3 key facts, why it matters, CTA.
+
+## Rules
+- Do not invent facts.
+- Verify historical dates and events before writing.
+- Keep secrets in `.env`.
+- Save outputs into `outputs/`.
+- Use reusable code and simple file names.
+- Prefer simple automation over complex dependencies.
+
+## Project folders
+- `scripts/` for automation.
+- `assets/` for images, audio, and templates.
+- `outputs/` for generated content.
+- `remotion-project/` for the video app.
+```
+
+## Step 4: Add the workflow files
+
+Paste this into `video-format.md`:
+
+```md
+# Video Format
+
+## Short format
+1. Hook.
+2. Event summary.
+3. Three key facts.
+4. Why it mattered.
+5. CTA.
+
+## Script style
+- 45 to 60 seconds.
+- Short sentences.
+- Dramatic opening.
+- Clear ending.
+
+## Thumbnail style
+- Big date.
+- One strong visual cue.
+- 2 to 4 words max.
+```
+
+Paste this into `workflow.md`:
+
+```md
+# Daily Workflow
+
+1. Choose date.
+2. Fetch historical events.
+3. Select the strongest event.
+4. Write script.
+5. Generate title, description, tags, and thumbnail text.
+6. Create or update video assets.
+7. Render preview.
+8. Export final MP4.
+9. Upload to YouTube.
+```
+
+## Step 5: Add the starter scripts
+
+Create `scripts/fetch-events.js`:
+
+```js
+const month = process.argv [code.claude](https://code.claude.com/docs/en/quickstart);
+const day = process.argv [youtube](https://www.youtube.com/watch?v=6yndvwhxygE);
+
+if (!month || !day) {
+  console.log("Usage: node scripts/fetch-events.js <month> <day>");
+  process.exit(1);
+}
+
+const url = `https://today.zenquotes.io/api/${month}/${day}`;
+console.log(url);
+```
+
+Create `scripts/generate-package.js`:
+
+```js
+const fs = require("fs");
+const path = require("path");
+
+const topic = process.argv [code.claude](https://code.claude.com/docs/en/quickstart) || "On This Day";
+
+const output = {
+  title: `${topic} History Video`,
+  description: "Generated video package.",
+  tags: ["on this day", "history", "facts"],
+  thumbnailText: "ON THIS DAY"
+};
+
+fs.mkdirSync(path.join("outputs"), { recursive: true });
+fs.writeFileSync(
+  path.join("outputs", "video-package.json"),
+  JSON.stringify(output, null, 2)
+);
+
+console.log("Created outputs/video-package.json");
+```
+
+## Step 6: Create the Remotion project
+
+In the `remotion-project/` folder, create a Remotion app using the Remotion starter command from the docs. [remotion](https://www.remotion.dev/docs/)
+Use a vertical video format for Shorts, and keep the design simple: dark background, gold accents, readable text, and a final CTA screen. [louisedesadeleer.substack](https://louisedesadeleer.substack.com/p/how-i-make-custom-motion-graphics)
+
+## Step 7: Set up Claude Code
+
+Open the project folder in Claude Code and tell it:
+
+- Create the Remotion starter project.
+- Connect the scripts folder.
+- Make the output files save into `outputs/`.
+- Build a reusable Shorts template for history videos. [code.claude](https://code.claude.com/docs/en/vs-code)
+
+## Step 8: Test the workflow
+
+Run a test date first, such as today or May 10. [dayinhistory](https://dayinhistory.dev)
+Check that it produces:
+- A script.
+- A title.
+- A description.
+- Tags.
+- Thumbnail text.
+- A video template or rendered preview. [dev](https://dev.to/myougatheaxo/environment-variable-management-with-claude-code-type-safe-config-and-secret-protection-36o7)
+
+## Step 9: Keep it tidy
+
+Use `.env` for secrets and do not hardcode API keys in scripts. [dev](https://dev.to/myougatheaxo/stop-claude-code-from-hardcoding-secrets-environment-variables-done-right-h7e)
+Keep the project simple until the first video is working, then add automation later. [ranthebuilder](https://ranthebuilder.cloud/blog/claude-code-best-practices-lessons-from-real-projects/)
+
+## Step 10: First target
+
+Your first target should be one working Short, not a perfect full channel system. [youtube](https://www.youtube.com/watch?v=6yndvwhxygE)
+Once that works, you can scale into daily uploads and later build full-length episodes.
+
+I can now turn this into a single copy-paste `.md` document formatted exactly for your folder, ready to save as `SETUP-INSTRUCTIONS.md`.

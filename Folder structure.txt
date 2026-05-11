@@ -1,0 +1,19 @@
+OnThisDayChannel/
+  CLAUDE.md
+  .env
+  .env.example
+  .gitignore
+  video-format.md
+  workflow.md
+  scripts/
+    fetch-events.js
+    generate-package.js
+  assets/
+    music/
+    images/
+    thumbnails/
+  outputs/
+    scripts/
+    thumbnails/
+    videos/
+  remotion-project/

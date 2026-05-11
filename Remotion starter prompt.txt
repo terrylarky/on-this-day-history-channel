@@ -1,0 +1,16 @@
+Build a Remotion YouTube Shorts template for an "On This Day" history channel.
+
+Requirements:
+- 1080x1920 vertical video.
+- 60 seconds max.
+- Dark background with gold accents.
+- Animated title card.
+- Timeline style sections for facts.
+- Large readable subtitles.
+- Final CTA screen.
+
+Output:
+- A working Remotion composition.
+- Clear file structure.
+- Simple reusable props for title, date, facts, and CTA.
+- Keep the code easy to edit later.
